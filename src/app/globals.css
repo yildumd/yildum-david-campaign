@@ -2,3 +2,146 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --movement-primary: #0ea5e9;
+    --movement-secondary: #10b981;
+    --movement-accent: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+    -webkit-tap-highlight-color: transparent; /* Removes tap highlight on mobile */
+  }
+
+  body {
+    @apply bg-white text-gray-900 antialiased;
+  }
+
+  /* Premium typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Better touch targets for mobile */
+  button, a {
+    @apply cursor-pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8 mx-auto w-full max-w-7xl;
+  }
+
+  .section-spacing {
+    @apply py-12 sm:py-16 lg:py-24 xl:py-32;
+  }
+
+  .movement-gradient {
+    @apply bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900;
+  }
+
+  .glass-morphism {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+
+  .stats-card {
+    @apply relative overflow-hidden rounded-xl sm:rounded-2xl bg-white/5 p-4 sm:p-6 backdrop-blur-sm border border-white/10;
+  }
+
+  .donation-button {
+    @apply relative inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold transition-all duration-300 rounded-lg sm:rounded-xl overflow-hidden;
+  }
+
+  .donation-button-primary {
+    @apply bg-green-600 text-white hover:bg-green-700 hover:scale-105 hover:shadow-xl;
+  }
+
+  /* Mobile-first text sizes */
+  .responsive-headline {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl;
+  }
+
+  .responsive-subheadline {
+    @apply text-lg sm:text-xl md:text-2xl;
+  }
+
+  /* Ensure images don't overflow */
+  img, video {
+    @apply max-w-full h-auto;
+  }
+
+  /* Better form elements on mobile */
+  input, select, textarea {
+    @apply text-base; /* Prevents zoom on mobile */
+  }
+}
+
+/* Custom animations */
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.count-animation {
+  animation: count-up 0.5s ease-out forwards;
+}
+
+/* Progress bar animation */
+.progress-bar-fill {
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile-specific fixes */
+@media (max-width: 640px) {
+  .container-padding {
+    @apply px-4;
+  }
+  
+  h1 {
+    @apply text-4xl;
+  }
+  
+  h2 {
+    @apply text-3xl;
+  }
+
+  /* Better touch targets */
+  button, a, input, select {
+    @apply min-h-[44px] min-w-[44px]; /* Apple's recommended minimum touch target */
+  }
+
+  /* Adjust spacing for mobile */
+  .section-spacing {
+    @apply py-8;
+  }
+}
+
+/* Landscape mode fixes */
+@media (max-height: 500px) and (orientation: landscape) {
+  .min-h-screen {
+    min-height: 500px;
+  }
+}
+
+/* Prevent text size adjustment on orientation change */
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

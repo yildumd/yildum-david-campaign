@@ -98,13 +98,20 @@ export default function VideoSection() {
                 {/* Video Element */}
                 <video
                   ref={videoRef}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  poster="/images/video-thumbnail.jpg"
+                  className="absolute inset-0 w-full h-full object-cover cursor-pointer"
+                  poster="https://res.cloudinary.com/dyweczdw2/video/upload/v1773954718/your-video_vodx3z.jpg" // You'll need to upload a thumbnail
                   onEnded={() => setIsPlaying(false)}
                   onError={() => setVideoError(true)}
+                  onClick={togglePlay}
                   playsInline
                   muted={isMuted}
-                />
+                >
+                  <source 
+                    src="https://res.cloudinary.com/dyweczdw2/video/upload/v1773954718/your-video_vodx3z.mp4" 
+                    type="video/mp4" 
+                  />
+                  Your browser does not support the video tag.
+                </video>
 
                 {/* Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
@@ -150,15 +157,20 @@ export default function VideoSection() {
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-primary-900 to-gray-900 p-6 text-center">
                 <Play className="w-16 h-16 text-primary-500 mb-4" />
                 <p className="text-xl font-bold mb-2">The 20,000 Movement</p>
-                <p className="text-gray-400 text-sm mb-4">Click below to watch the vision</p>
-                <a 
-                  href="/videos/your-video.mp4" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
+                <p className="text-gray-400 text-sm mb-4">Video unavailable. Please try again later.</p>
+                <button
+                  onClick={() => {
+                    setVideoError(false);
+                    // Reload video
+                    if (videoRef.current) {
+                      videoRef.current.load();
+                      videoRef.current.play().catch(() => setVideoError(true));
+                    }
+                  }}
                   className="px-6 py-2 bg-primary-600 rounded-full text-sm hover:bg-primary-700 transition-colors"
                 >
-                  Watch Video
-                </a>
+                  Retry
+                </button>
               </div>
             )}
           </motion.div>

@@ -1,7 +1,7 @@
 // components/sections/DonationSection.tsx
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Heart, Users, Shield, Gift, Globe, TrendingUp } from 'lucide-react'
@@ -19,10 +19,16 @@ export default function DonationSection() {
   const [showModal, setShowModal] = useState(false)
   const [donationAmount, setDonationAmount] = useState(0)
   const [isProcessing, setIsProcessing] = useState(false)
+  const [statesCount, setStatesCount] = useState(30) // Default value for server render
   const { initializePayment } = usePaystack()
 
   // Log the Paystack key for debugging (remove in production)
   console.log('Paystack Public Key:', process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY)
+
+  // Fix hydration error by setting random number only on client
+  useEffect(() => {
+    setStatesCount(Math.floor(Math.random() * 10) + 25)
+  }, [])
 
   const handleDonation = async () => {
     const amount = selectedAmount || parseInt(customAmount) || 2000
@@ -223,11 +229,11 @@ export default function DonationSection() {
               </p>
             </div>
 
-            {/* National Support Message */}
+            {/* National Support Message - FIXED HYDRATION ERROR */}
             <div className="mt-6 pt-6 border-t border-gray-200">
               <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
                 <Globe className="w-4 h-4" />
-                <span>Supported by Nigerians in {Math.floor(Math.random() * 10) + 25}+ states</span>
+                <span>Supported by Nigerians in {statesCount}+ states</span>
               </div>
             </div>
           </motion.div>
